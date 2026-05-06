@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order | Mamma Mia Ristorante</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/include.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <script src="js/order.js" defer></script> 
+</head>
+<body>
+
+  <div data-include="partials/header.html"></div>
+
+  <main class="order-layout">
+  
+    <section class="order-form-section">
+      <h1 class="form-title">Delivery Order</h1>
+      
+      <form id="orderForm" action="#" method="POST">
+        
+        <fieldset class="clean-fieldset">
+          <div class="form-group">
+            <label class="form-label" for="inputName">Name</label>
+            <input type="text" class="input-pill" id="inputName" name="fullName" placeholder="Enter your name">
+            <span class="error-msg" id="errorName">Name cannot be empty.</span>
+          </div>
+          
+          <div class="form-group mt-15">
+            <label class="form-label" for="inputPhone">Phone</label>
+            <input type="tel" class="input-pill" id="inputPhone" name="phone" placeholder="e.g. 08123456789">
+            <span class="error-msg" id="errorPhone">Please enter a valid phone number (digits only, min 10).</span>
+          </div>
+
+          <div class="form-group mt-15">
+            <label class="form-label" for="inputAddress">Address</label>
+            <input type="text" class="input-pill" id="inputAddress" name="address" placeholder="Enter your delivery address">
+            <span class="error-msg" id="errorAddress">Address cannot be empty.</span>
+          </div>
+        </fieldset>
+
+        <fieldset class="clean-fieldset mt-15">
+          <legend class="form-label">Service Option</legend>
+          <div class="radio-pill-group">
+            <input type="radio" id="pickup" name="service" value="Pickup" class="hidden-radio">
+            <label for="pickup" class="radio-pill-label">🛍️ Pickup</label>
+            
+            <input type="radio" id="delivery" name="service" value="Delivery" class="hidden-radio">
+            <label for="delivery" class="radio-pill-label">🛵 Delivery</label>
+          </div>
+          <span class="error-msg block" id="errorService"></span>
+        </fieldset>
+
+        <fieldset class="clean-fieldset mt-15">
+          <legend class="form-label">Extras (Optional)</legend>
+          <div class="checkbox-group">
+            <label>
+              <input type="checkbox" id="extraUtensils" name="extras" value="utensils">
+              <span>🍴 Request Eating Utensils</span>
+            </label>
+            <label class="mt-10">
+              <input type="checkbox" id="extraCheese" name="extras" value="cheese">
+              <span>🧀 Extra Parmesan Cheese</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="clean-fieldset mt-15">
+          <legend class="form-label">Order Notes</legend>
+          <textarea id="orderNotes" class="input-pill order-notes" placeholder="Any allergy or special request?" rows="3"></textarea>
+        </fieldset>
+
+        <fieldset class="clean-fieldset mt-15">
+          <legend class="form-label">Payment Method</legend>
+          <div class="radio-box-group">
+            <label class="radio-box-label" for="payCredit">
+              <input type="radio" id="payCredit" name="payment" value="Credit Card">
+              <span>Credit Card</span>
+            </label>
+            
+            <label class="radio-box-label" for="payQris">
+              <input type="radio" id="payQris" name="payment" value="QRIS">
+              <span>QRIS</span>
+            </label>
+          </div>
+          <span class="error-msg block" id="errorPayment"></span>
+        </fieldset>
+
+      </form>
+    </section>
+
+    <aside class="order-summary-card">
+      <h2>Order Summary</h2>
+      
+      <div id="checkoutItemsContainer">
+      </div>
+
+      <div class="voucher-box">
+        <input type="text" placeholder="Enter Voucher">
+        <button class="button-order">Apply</button>
+      </div>
+
+      <h3 class="payment-heading">Payment Summary</h3>
+      <div class="payment-row">
+        <span>SubTotal</span>
+        <span id="checkoutSubtotal">Rp. 0</span>
+      </div>
+      <div class="payment-row">
+        <span>Delivery Fee</span>
+        <span>Rp. 5.000</span>
+      </div>
+      <div class="payment-row total-row">
+        <span>Total</span>
+        <span id="checkoutTotal" class="checkout-total">Rp. 0</span>
+      </div>
+
+      <button type="submit" form="orderForm" class="button-order btn-block">Place Order</button>
+    </aside>
+  </main>
+
+  <div data-include="partials/footer.html"></div>
+
+</body>
+</html>

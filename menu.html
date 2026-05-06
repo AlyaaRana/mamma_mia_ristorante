@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu | Mamma Mia Ristorante</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/include.js" defer></script>
+  <script src="js/script.js" defer></script>
+  <script src="js/nav.js" defer></script>
+</head>
+
+<body>
+
+  <div data-include="partials/header.html"></div>
+
+  <main class="page-main">
+
+    <section class="page-header">
+      <h1>List Menu</h1>
+    </section>
+
+    <section class="category-filters">
+      <button class="cat-pill active" data-filter="Pasta">🍝 Pasta <br><span>4 menu</span></button>
+      <button class="cat-pill" data-filter="Pizza">🍕 Pizza <br><span>4 menu</span></button>
+      <button class="cat-pill" data-filter="Antipasti">🧀 Antipasti <br><span>4 menu</span></button>
+      <button class="cat-pill" data-filter="Dolci">🍰 Dolci <br><span>4 menu</span></button>
+      <button class="cat-pill" data-filter="Secondi">🥩 Secondi Piatti <br><span>4 menu</span></button>
+      <button class="cat-pill" data-filter="Zuppe">🍲 Zuppe <br><span>4 menu</span></button>
+      <button class="cat-pill" data-filter="Pesce">🐟 Pesce <br><span>4 menu</span></button>
+      <button class="cat-pill" data-filter="Insalate">🥗 Insalate <br><span>4 menu</span></button>
+      <button class="cat-pill" data-filter="Risotto">🍚 Risotto <br><span>4 menu</span></button>
+    </section>
+
+    <section class="menu-grid">
+
+      <article class="menu-card-pro" data-category="Pasta">
+        <div class="card-img-container">
+          <img src="assets/ravioli.png" alt="Spinach and Ricotta Ravioli">
+          <span class="stock-badge">Stocks: 12</span>
+        </div>
+        <div class="card-body">
+          <h3>Spinach and Ricotta Ravioli with Sage Butter</h3>
+          <p class="desc">Classic Italian ravioli filled with creamy spinach and ricotta...</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 97.500</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Pasta">
+        <div class="card-img-container">
+          <img src="assets/carbonara.png" alt="Spaghetti Carbonara">
+          <span class="stock-badge">Stocks: 20</span>
+        </div>
+        <div class="card-body">
+          <h3>Spaghetti Carbonara Classica</h3>
+          <p class="desc">Authentic Roman pasta dish with guanciale, pecorino romano, and egg yolk.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 85.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Pasta">
+        <div class="card-img-container">
+          <img src="assets/fettuccine.png" alt="Fettuccine Alfredo">
+          <span class="stock-badge">Stocks: 15</span>
+        </div>
+        <div class="card-body">
+          <h3>Fettuccine Alfredo al Tartufo</h3>
+          <p class="desc">Rich and creamy parmesan sauce over handmade fettuccine with a hint of truffle.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 110.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Pasta">
+        <div class="card-img-container">
+          <img src="assets/pappardelle.png" alt="Pappardelle al Ragu">
+          <span class="stock-badge">Stocks: 8</span>
+        </div>
+        <div class="card-body">
+          <h3>Pappardelle al Ragù di Manzo</h3>
+          <p class="desc">Wide ribbon pasta served with slow-cooked, hearty beef ragù.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 125.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Pizza">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Pizza Margherita">
+          <span class="stock-badge">Stocks: 25</span>
+        </div>
+        <div class="card-body">
+          <h3>Pizza Margherita Verace</h3>
+          <p class="desc">Wood-fired pizza with San Marzano tomatoes, fresh mozzarella, and basil.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 95.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Pizza">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Pizza Diavola">
+          <span class="stock-badge">Stocks: 18</span>
+        </div>
+        <div class="card-body">
+          <h3>Pizza Diavola (Spicy Salami)</h3>
+          <p class="desc">Tomato sauce, mozzarella, and spicy Italian salami baked to perfection.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 115.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Pizza">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Quattro Formaggi">
+          <span class="stock-badge">Stocks: 12</span>
+        </div>
+        <div class="card-body">
+          <h3>Pizza Quattro Formaggi</h3>
+          <p class="desc">A rich blend of Mozzarella, Gorgonzola, Parmigiano, and Fontina cheese.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 130.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Pizza">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Pizza Ortolana">
+          <span class="stock-badge">Stocks: 10</span>
+        </div>
+        <div class="card-body">
+          <h3>Pizza Ortolana (Vegetarian)</h3>
+          <p class="desc">Topped with grilled eggplants, zucchini, bell peppers, and cherry tomatoes.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 105.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Antipasti">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Bruschetta">
+          <span class="stock-badge">Stocks: 30</span>
+        </div>
+        <div class="card-body">
+          <h3>Bruschetta al Pomodoro</h3>
+          <p class="desc">Grilled rustic bread rubbed with garlic and topped with fresh tomatoes and basil.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 45.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Antipasti">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Calamari Fritti">
+          <span class="stock-badge">Stocks: 15</span>
+        </div>
+        <div class="card-body">
+          <h3>Calamari Fritti</h3>
+          <p class="desc">Crispy fried squid rings served with a side of zesty marinara sauce.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 75.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Antipasti">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Arancini">
+          <span class="stock-badge">Stocks: 22</span>
+        </div>
+        <div class="card-body">
+          <h3>Arancini Siciliani</h3>
+          <p class="desc">Deep-fried risotto balls stuffed with ragù and melted mozzarella.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 55.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Antipasti">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Caprese Salad">
+          <span class="stock-badge">Stocks: 20</span>
+        </div>
+        <div class="card-body">
+          <h3>Insalata Caprese Skewers</h3>
+          <p class="desc">Fresh mozzarella balls, cherry tomatoes, and basil drizzled with balsamic glaze.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 60.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Dolci">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Tiramisu">
+          <span class="stock-badge">Stocks: 18</span>
+        </div>
+        <div class="card-body">
+          <h3>Tiramisu Classico</h3>
+          <p class="desc">Traditional dessert made with espresso-soaked ladyfingers and mascarpone cream.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 65.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Dolci">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Panna Cotta">
+          <span class="stock-badge">Stocks: 14</span>
+        </div>
+        <div class="card-body">
+          <h3>Panna Cotta ai Frutti di Bosco</h3>
+          <p class="desc">Silky smooth vanilla cream pudding topped with fresh mixed berries sauce.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 55.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Dolci">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Cannoli">
+          <span class="stock-badge">Stocks: 10</span>
+        </div>
+        <div class="card-body">
+          <h3>Cannoli Siciliani</h3>
+          <p class="desc">Crispy pastry tubes filled with sweet ricotta cheese and chocolate chips.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 50.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Dolci">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Gelato">
+          <span class="stock-badge">Stocks: 40</span>
+        </div>
+        <div class="card-body">
+          <h3>Gelato Artigianale</h3>
+          <p class="desc">Two scoops of our homemade Italian gelato. Ask for today's flavors!</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 40.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Secondi">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Bistecca alla Fiorentina">
+          <span class="stock-badge">Stocks: 5</span>
+        </div>
+        <div class="card-body">
+          <h3>Bistecca alla Fiorentina</h3>
+          <p class="desc">Premium T-bone steak grilled over wood fire, seasoned simply with olive oil and salt.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 350.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Secondi">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Pollo alla Cacciatora">
+          <span class="stock-badge">Stocks: 12</span>
+        </div>
+        <div class="card-body">
+          <h3>Pollo alla Cacciatora</h3>
+          <p class="desc">Tender chicken braised with tomatoes, onions, bell peppers, and fresh herbs.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 135.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Secondi">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Ossobuco">
+          <span class="stock-badge">Stocks: 6</span>
+        </div>
+        <div class="card-body">
+          <h3>Ossobuco alla Milanese</h3>
+          <p class="desc">Slow-braised veal shanks cooked with vegetables, white wine, and broth.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 185.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Secondi">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Veal Milanese">
+          <span class="stock-badge">Stocks: 8</span>
+        </div>
+        <div class="card-body">
+          <h3>Cotoletta alla Milanese</h3>
+          <p class="desc">Breaded and pan-fried premium veal cutlet, served with lemon wedges.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 165.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Zuppe">
+        <div class="card-img-container">
+          <img src="assets/empty.png" alt="Minestrone">
+          <span class="stock-badge">Stocks: 20</span>
+        </div>
+        <div class="card-body">
+          <h3>Minestrone Classico</h3>
+          <p class="desc">A hearty traditional vegetable soup made with seasonal greens and beans.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 55.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Zuppe">
+        <div class="card-img-container">
+          <img src="assets/zuppa-toscana.jpg" alt="Zuppa Toscana">
+          <span class="stock-badge">Stocks: 15</span>
+        </div>
+        <div class="card-body">
+          <h3>Zuppa Toscana</h3>
+          <p class="desc">Rich soup with spicy Italian sausage, fresh kale, and tender potatoes.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 65.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Zuppe">
+        <div class="card-img-container">
+          <img src="assets/crema-pomodoro.jpg" alt="Tomato Soup">
+          <span class="stock-badge">Stocks: 25</span>
+        </div>
+        <div class="card-body">
+          <h3>Crema di Pomodoro</h3>
+          <p class="desc">Creamy roasted tomato and basil soup served with garlic croutons.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 50.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Zuppe">
+        <div class="card-img-container">
+          <img src="assets/tortellini-brodo.jpg" alt="Tortellini in Brodo">
+          <span class="stock-badge">Stocks: 12</span>
+        </div>
+        <div class="card-body">
+          <h3>Tortellini in Brodo</h3>
+          <p class="desc">Handmade meat-filled tortellini served in a warm and comforting chicken broth.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 75.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Pesce">
+        <div class="card-img-container">
+          <img src="assets/salmone.jpg" alt="Salmone al Forno">
+          <span class="stock-badge">Stocks: 10</span>
+        </div>
+        <div class="card-body">
+          <h3>Salmone al Forno</h3>
+          <p class="desc">Oven-baked Atlantic salmon fillet with a lemon, garlic, and butter herb sauce.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 175.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Pesce">
+        <div class="card-img-container">
+          <img src="assets/branzino.jpg" alt="Branzino">
+          <span class="stock-badge">Stocks: 6</span>
+        </div>
+        <div class="card-body">
+          <h3>Branzino con Limone</h3>
+          <p class="desc">Whole roasted Mediterranean sea bass stuffed with fresh herbs and citrus.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 190.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Pesce">
+        <div class="card-img-container">
+          <img src="assets/frittura.jpg" alt="Frittura di Mista">
+          <span class="stock-badge">Stocks: 14</span>
+        </div>
+        <div class="card-body">
+          <h3>Frittura di Paranza</h3>
+          <p class="desc">A crispy mixed seafood platter featuring shrimp, calamari, and small catches of the day.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 145.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Pesce">
+        <div class="card-img-container">
+          <img src="assets/pescespada.jpg" alt="Pesce Spada">
+          <span class="stock-badge">Stocks: 8</span>
+        </div>
+        <div class="card-body">
+          <h3>Pesce Spada alla Griglia</h3>
+          <p class="desc">Grilled swordfish steak topped with a Sicilian caper and cherry tomato salsa.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 180.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      
+      <article class="menu-card-pro" data-category="Insalate">
+        <div class="card-img-container">
+          <img src="assets/cesare.jpg" alt="Caesar Salad">
+          <span class="stock-badge">Stocks: 25</span>
+        </div>
+        <div class="card-body">
+          <h3>Insalata Cesare</h3>
+          <p class="desc">Crisp romaine lettuce, parmesan cheese, and garlic croutons with homemade Caesar dressing.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 65.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Insalate">
+        <div class="card-img-container">
+          <img src="assets/mista.jpg" alt="Insalata Mista">
+          <span class="stock-badge">Stocks: 30</span>
+        </div>
+        <div class="card-body">
+          <h3>Insalata Mista</h3>
+          <p class="desc">Mixed seasonal greens tossed with cherry tomatoes, cucumbers, and a light vinaigrette.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 50.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Insalate">
+        <div class="card-img-container">
+          <img src="assets/rucola.jpg" alt="Arugula Salad">
+          <span class="stock-badge">Stocks: 20</span>
+        </div>
+        <div class="card-body">
+          <h3>Insalata di Rucola e Grana</h3>
+          <p class="desc">Peppery arugula topped with shaved Grana Padano cheese and balsamic dressing.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 60.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Insalate">
+        <div class="card-img-container">
+          <img src="assets/panzanella.jpg" alt="Panzanella">
+          <span class="stock-badge">Stocks: 15</span>
+        </div>
+        <div class="card-body">
+          <h3>Panzanella Toscana</h3>
+          <p class="desc">Rustic bread and tomato salad soaked in olive oil, vinegar, and fresh basil.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 55.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      
+      <article class="menu-card-pro" data-category="Risotto">
+        <div class="card-img-container">
+          <img src="assets/risotto-funghi.jpg" alt="Risotto ai Funghi">
+          <span class="stock-badge">Stocks: 12</span>
+        </div>
+        <div class="card-body">
+          <h3>Risotto ai Funghi Porcini</h3>
+          <p class="desc">Creamy Arborio rice slow-cooked with earthy wild porcini mushrooms and parmesan.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 115.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Risotto">
+        <div class="card-img-container">
+          <img src="assets/risotto-zafferano.jpg" alt="Risotto allo Zafferano">
+          <span class="stock-badge">Stocks: 10</span>
+        </div>
+        <div class="card-body">
+          <h3>Risotto allo Zafferano (Milanese)</h3>
+          <p class="desc">Rich, golden saffron-infused risotto finished with butter and Grana Padano.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 120.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Risotto">
+        <div class="card-img-container">
+          <img src="assets/risotto-frutti.jpg" alt="Seafood Risotto">
+          <span class="stock-badge">Stocks: 8</span>
+        </div>
+        <div class="card-body">
+          <h3>Risotto ai Frutti di Mare</h3>
+          <p class="desc">A luxurious blend of rice cooked in fish broth with fresh squid, clams, and shrimp.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 135.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro" data-category="Risotto">
+        <div class="card-img-container">
+          <img src="assets/risotto-nero.jpg" alt="Squid Ink Risotto">
+          <span class="stock-badge">Stocks: 6</span>
+        </div>
+        <div class="card-body">
+          <h3>Risotto Nero di Seppia</h3>
+          <p class="desc">Striking black risotto colored and flavored with pure cuttlefish ink.</p>
+          <div class="card-footer">
+            <p class="menu-price">Rp. 130.000</p>
+            <button class="add-cart-btn">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <aside id="cartPopup" class="cart-popup-box">
+      <h2>Your Cart</h2>
+
+      <div id="cartItemsContainer">
+        <p class="cart-empty">Your cart is empty.</p>
+      </div>
+
+      <a href="order.html" class="button-order btn-block">Proceed to Order</a>
+    </aside>
+
+    <button id="fabCart" class="fab-cart">
+      🛒
+    </button>
+
+  </main>
+
+  <div data-include="partials/footer.html"></div>
+
+</body>
+
+</html>

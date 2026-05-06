@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rewards | Mamma Mia Ristorante</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/include.js" defer></script>
+  <script src="js/nav.js" defer></script>
+</head>
+<body>
+
+  <div data-include="partials/header.html"></div>
+
+  <main class="rewards-container">
+
+  <section class="reward-dashboard">
+    <div class="dashboard-text">
+      <h2>Ciao, Alyaa!</h2>
+      <p>You are 50 points away from a Free Tiramisu!</p>
+    </div>
+    <div class="dashboard-points">
+      <h1>150 <span>Points</span></h1>
+    </div>
+  </section>
+
+  <section class="reward-section">
+    <h2 class="section-title">Redeem Your Points</h2>
+    <div class="menu-grid">
+      
+      <article class="menu-card-pro reward-card">
+        <div class="card-img-container">
+          <img src="assets/gelato.jpg" alt="Gelato">
+        </div>
+        <div class="card-body">
+          <h3>Authentic Italian Gelato</h3>
+          <p class="desc">A sweet treat to complete your meal. Various flavors available.</p>
+          <div class="card-footer">
+            <p class="reward-cost">50 Points</p>
+            <button class="button-order redeem-btn">Redeem</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="menu-card-pro reward-card locked">
+        <div class="card-img-container">
+          <img src="assets/tiramisu.jpg" alt="Tiramisu">
+        </div>
+        <div class="card-body">
+          <h3>Tiramisu Classico</h3>
+          <p class="desc">Our signature dessert made with mascarpone and espresso.</p>
+          <div class="card-footer">
+            <p class="reward-cost">200 Points</p>
+            <button class="button-order redeem-btn disabled" disabled>Need 50 more</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="voucher-section">
+    <h2 class="section-title">Your Active Vouchers</h2>
+    <div class="voucher-list">
+      
+      <article class="voucher-card">
+        <div class="voucher-icon discount">
+          <span>%</span>
+        </div>
+        <div class="voucher-info">
+          <h3>Rp 15.000 OFF</h3>
+          <p>Valid until: 31 May 2026</p>
+        </div>
+        <a href="order.html" class="button-order outline-btn">Use in Order</a>
+      </article>
+
+      <article class="voucher-card">
+        <div class="voucher-icon freebie">
+          <span>🍕</span>
+        </div>
+        <div class="voucher-info">
+          <h3>FREE Margherita Pizza</h3>
+          <p>Valid until: 15 June 2026</p>
+        </div>
+        <a href="order.html" class="button-order outline-btn">Use in Order</a>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+  <div data-include="partials/footer.html"></div>
+
+</body>
+</html>
