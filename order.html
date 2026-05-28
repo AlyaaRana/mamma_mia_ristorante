@@ -1,41 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <title>Order | Mamma Mia Ristorante</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/include.js" defer></script>
   <script src="js/nav.js" defer></script>
-  <script src="js/order.js" defer></script> 
+  <script src="js/order.js" defer></script>
 </head>
+
 <body>
 
   <div data-include="partials/header.html"></div>
 
   <main class="order-layout">
-  
+
     <section class="order-form-section">
       <h1 class="form-title">Delivery Order</h1>
-      
+
       <form id="orderForm" action="#" method="POST">
-        
+
         <fieldset class="clean-fieldset">
           <div class="form-group">
             <label class="form-label" for="inputName">Name</label>
             <input type="text" class="input-pill" id="inputName" name="fullName" placeholder="Enter your name">
-            <span class="error-msg" id="errorName">Name cannot be empty.</span>
+            <span class="error-msg" id="errorName">Name must be at least 3 characters.</span>
           </div>
-          
+
+          <div class="form-group mt-15">
+            <label class="form-label" for="inputEmail">Email</label>
+            <input type="email" class="input-pill" id="inputEmail" name="email" placeholder="e.g. name@example.com">
+            <span class="error-msg" id="errorEmail">Please enter a valid email address.</span>
+          </div>
+
           <div class="form-group mt-15">
             <label class="form-label" for="inputPhone">Phone</label>
             <input type="tel" class="input-pill" id="inputPhone" name="phone" placeholder="e.g. 08123456789">
-            <span class="error-msg" id="errorPhone">Please enter a valid phone number (digits only, min 10).</span>
+            <span class="error-msg" id="errorPhone">Enter a valid phone number (10-13 digits).</span>
           </div>
 
           <div class="form-group mt-15">
             <label class="form-label" for="inputAddress">Address</label>
-            <input type="text" class="input-pill" id="inputAddress" name="address" placeholder="Enter your delivery address">
+            <input type="text" class="input-pill" id="inputAddress" name="address"
+              placeholder="Enter your delivery address">
             <span class="error-msg" id="errorAddress">Address cannot be empty.</span>
           </div>
         </fieldset>
@@ -45,7 +57,7 @@
           <div class="radio-pill-group">
             <input type="radio" id="pickup" name="service" value="Pickup" class="hidden-radio">
             <label for="pickup" class="radio-pill-label">🛍️ Pickup</label>
-            
+
             <input type="radio" id="delivery" name="service" value="Delivery" class="hidden-radio">
             <label for="delivery" class="radio-pill-label">🛵 Delivery</label>
           </div>
@@ -68,7 +80,8 @@
 
         <fieldset class="clean-fieldset mt-15">
           <legend class="form-label">Order Notes</legend>
-          <textarea id="orderNotes" class="input-pill order-notes" placeholder="Any allergy or special request?" rows="3"></textarea>
+          <textarea id="orderNotes" class="input-pill order-notes" placeholder="Any allergy or special request?"
+            rows="3"></textarea>
         </fieldset>
 
         <fieldset class="clean-fieldset mt-15">
@@ -78,7 +91,7 @@
               <input type="radio" id="payCredit" name="payment" value="Credit Card">
               <span>Credit Card</span>
             </label>
-            
+
             <label class="radio-box-label" for="payQris">
               <input type="radio" id="payQris" name="payment" value="QRIS">
               <span>QRIS</span>
@@ -92,14 +105,14 @@
 
     <aside class="order-summary-card">
       <h2>Order Summary</h2>
-      
+
       <div id="checkoutItemsContainer">
       </div>
 
-      <div class="voucher-box">
+      <!-- <div class="voucher-box">
         <input type="text" placeholder="Enter Voucher">
         <button class="button-order">Apply</button>
-      </div>
+      </div> -->
 
       <h3 class="payment-heading">Payment Summary</h3>
       <div class="payment-row">
@@ -122,4 +135,5 @@
   <div data-include="partials/footer.html"></div>
 
 </body>
+
 </html>

@@ -1,34 +1,37 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const filterButtons = document.querySelectorAll(".cat-pill");
-    const menuCards = document.querySelectorAll(".menu-card-pro");
+    const filterButtons       = document.querySelectorAll(".cat-pill");
+    const menuCards           = document.querySelectorAll(".menu-card-pro");
 
     if (filterButtons.length > 0) {
-        filterButtons.forEach(button => {
+        filterButtons.forEach(function (button) {
             button.addEventListener("click", function () {
-                filterButtons.forEach(btn => btn.classList.remove("active"));
+                filterButtons.forEach(function (btn) { btn.classList.remove("active"); });
                 this.classList.add("active");
 
                 const selectedCategory = this.getAttribute("data-filter");
 
-                menuCards.forEach(card => {
+                menuCards.forEach(function (card) {
                     const cardCategory = card.getAttribute("data-category");
                     if (selectedCategory === cardCategory) {
-                        card.style.display = "flex";
-                        card.style.opacity = "0";
-                        setTimeout(() => { card.style.opacity = "1"; card.style.transition = "opacity 0.3s ease"; }, 50);
+                        card.style.display  = "flex";
+                        card.style.opacity  = "0";
+                        setTimeout(function () {
+                            card.style.opacity    = "1";
+                            card.style.transition = "opacity 0.3s ease";
+                        }, 50);
                     } else {
                         card.style.display = "none";
                     }
                 });
             });
         });
-        filterButtons[0].click(); 
+        filterButtons[0].click();
     }
 
-    const fabCart = document.getElementById("fabCart");
-    const cartPopup = document.getElementById("cartPopup");
+    const fabCart            = document.getElementById("fabCart");
+    const cartPopup          = document.getElementById("cartPopup");
     const cartItemsContainer = document.getElementById("cartItemsContainer");
-    const addToCartButtons = document.querySelectorAll(".add-cart-btn");
+    const addToCartButtons   = document.querySelectorAll(".add-cart-btn");
 
     let shoppingCart = JSON.parse(localStorage.getItem("mammaMiaCart")) || [];
 
@@ -50,14 +53,14 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (addToCartButtons.length > 0) {
-        addToCartButtons.forEach(button => {
+        addToCartButtons.forEach(function (button) {
             button.addEventListener("click", function () {
-                const card = this.closest(".menu-card-pro");
-                const itemName = card.querySelector("h3").innerText;
+                const card      = this.closest(".menu-card-pro");
+                const itemName  = card.querySelector("h3").innerText;
                 const itemPrice = card.querySelector(".menu-price").innerText;
                 const itemImage = card.querySelector("img").src;
 
-                const existingItem = shoppingCart.find(item => item.name === itemName);
+                const existingItem = shoppingCart.find(function (item) { return item.name === itemName; });
 
                 if (existingItem) {
                     existingItem.qty++;
@@ -65,61 +68,137 @@ document.addEventListener("DOMContentLoaded", function () {
                     shoppingCart.push({ name: itemName, price: itemPrice, image: itemImage, qty: 1 });
                 }
 
+                // Create flying item element
+                createFlyingItem(button, itemImage);
+                
+                // Card pulse effect
+                card.classList.add("item-added");
+                setTimeout(function () {
+                    card.classList.remove("item-added");
+                }, 600);
+
+                // Show notification badge
+                showCartNotificationBadge();
+
                 cartPopup.classList.add("show");
-                updateCartUI(); 
+                updateCartUI();
             });
         });
+    }
+
+    function createFlyingItem(button, itemImage) {
+        // Get button position
+        const buttonRect = button.getBoundingClientRect();
+        const buttonX = buttonRect.left + buttonRect.width / 2;
+        const buttonY = buttonRect.top + buttonRect.height / 2;
+
+        // Get FAB cart position
+        const fabCart = document.getElementById("fabCart");
+        const fabRect = fabCart.getBoundingClientRect();
+        const fabX = fabRect.left + fabRect.width / 2;
+        const fabY = fabRect.top + fabRect.height / 2;
+
+        // Calculate translation distance
+        const tx = fabX - buttonX;
+        const ty = fabY - buttonY;
+
+        // Create flying item element
+        const flyingItem = document.createElement("div");
+        flyingItem.className = "flying-item";
+        flyingItem.style.left = buttonX + "px";
+        flyingItem.style.top = buttonY + "px";
+        flyingItem.style.width = "60px";
+        flyingItem.style.height = "60px";
+        flyingItem.style.backgroundImage = "url('" + itemImage + "')";
+        flyingItem.style.backgroundSize = "cover";
+        flyingItem.style.backgroundPosition = "center";
+        
+        // Set CSS variables for dynamic animation
+        flyingItem.style.setProperty("--tx", tx + "px");
+        flyingItem.style.setProperty("--ty", ty + "px");
+
+        document.body.appendChild(flyingItem);
+
+        // Remove after animation completes
+        setTimeout(function () {
+            flyingItem.remove();
+        }, 800);
+    }
+
+    function showCartNotificationBadge() {
+        const fabCart = document.getElementById("fabCart");
+        
+        // Remove existing badge
+        const existingBadge = fabCart.querySelector(".fab-cart-badge");
+        if (existingBadge) {
+            existingBadge.remove();
+        }
+        
+        // Create new badge
+        const badge = document.createElement("div");
+        badge.className = "fab-cart-badge";
+        badge.innerText = "!";
+        fabCart.appendChild(badge);
+        
+        // Auto remove badge after 3 seconds
+        setTimeout(function () {
+            if (badge && badge.parentNode) {
+                badge.classList.add("fade-out");
+                setTimeout(function () {
+                    if (badge && badge.parentNode) {
+                        badge.remove();
+                    }
+                }, 500);
+            }
+        }, 3000);
     }
 
     function updateCartUI() {
         if (!cartItemsContainer) return;
 
         localStorage.setItem("mammaMiaCart", JSON.stringify(shoppingCart));
-
         cartItemsContainer.innerHTML = "";
 
         if (shoppingCart.length === 0) {
-            cartItemsContainer.innerHTML = `<p style="text-align: center; color: #888; font-size: 0.9rem;">Your cart is empty.</p>`;
+            cartItemsContainer.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
             return;
         }
 
-        shoppingCart.forEach(item => {
-            const cartItemHTML = `
-                <article class="cart-item" style="display: flex; gap: 15px; margin-bottom: 15px; align-items: center;">
-                    <img src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
-                    <div class="cart-item-info" style="flex: 1;">
-                        <h3 style="font-size: 0.9rem; margin: 0 0 5px 0;">${item.name}</h3>
-                        <p class="cart-price" style="font-size: 0.85rem; margin: 0; color: var(--mamma-red); font-weight: bold;">
-                            ${item.price} <span style="color:#666; font-weight: normal;">x${item.qty}</span>
-                        </p>
-                        <div class="cart-controls" style="margin-top: 8px; display: flex; align-items: center; gap: 10px;">
-                            <button class="ctrl-btn minus" data-name="${item.name}" style="padding: 2px 8px; border-radius: 4px; cursor: pointer;">-</button>
-                            <span style="font-size: 0.9rem;">${item.qty}</span>
-                            <button class="ctrl-btn plus" data-name="${item.name}" style="padding: 2px 8px; border-radius: 4px; cursor: pointer;">+</button>
-                        </div>
-                    </div>
-                </article>
-            `;
-            cartItemsContainer.insertAdjacentHTML('beforeend', cartItemHTML);
+        shoppingCart.forEach(function (item) {
+            const cartItemHTML = [
+                '<article class="cart-item">',
+                '  <img src="' + item.image + '" alt="' + item.name + '" class="cart-item-img">',
+                '  <div class="cart-item-info">',
+                '    <h3>' + item.name + '</h3>',
+                '    <p class="cart-price">' + item.price + ' <span class="cart-qty-label">x' + item.qty + '</span></p>',
+                '    <div class="cart-controls">',
+                '      <button class="ctrl-btn minus" data-name="' + item.name + '">-</button>',
+                '      <span class="cart-qty-count">' + item.qty + '</span>',
+                '      <button class="ctrl-btn plus" data-name="' + item.name + '">+</button>',
+                '    </div>',
+                '  </div>',
+                '</article>'
+            ].join("\n");
+            cartItemsContainer.insertAdjacentHTML("beforeend", cartItemHTML);
         });
 
         attachCartControlsEvents();
     }
 
     function attachCartControlsEvents() {
-        document.querySelectorAll(".cart-controls .plus").forEach(button => {
+        document.querySelectorAll(".cart-controls .plus").forEach(function (button) {
             button.addEventListener("click", function () {
-                const item = shoppingCart.find(i => i.name === this.getAttribute("data-name"));
+                const item = shoppingCart.find(function (i) { return i.name === button.getAttribute("data-name"); });
                 if (item) { item.qty++; updateCartUI(); }
             });
         });
 
-        document.querySelectorAll(".cart-controls .minus").forEach(button => {
+        document.querySelectorAll(".cart-controls .minus").forEach(function (button) {
             button.addEventListener("click", function () {
-                const itemIndex = shoppingCart.findIndex(i => i.name === this.getAttribute("data-name"));
+                const itemIndex = shoppingCart.findIndex(function (i) { return i.name === button.getAttribute("data-name"); });
                 if (itemIndex > -1) {
                     shoppingCart[itemIndex].qty--;
-                    if (shoppingCart[itemIndex].qty === 0) shoppingCart.splice(itemIndex, 1);
+                    if (shoppingCart[itemIndex].qty === 0) { shoppingCart.splice(itemIndex, 1); }
                     updateCartUI();
                 }
             });
@@ -131,117 +210,48 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const checkoutContainer = document.getElementById("checkoutItemsContainer");
-    const checkoutSubtotal = document.getElementById("checkoutSubtotal");
-    const checkoutTotal = document.getElementById("checkoutTotal");
+    const checkoutSubtotal  = document.getElementById("checkoutSubtotal");
+    const checkoutTotal     = document.getElementById("checkoutTotal");
 
     if (checkoutContainer) {
         if (shoppingCart.length === 0) {
-            checkoutContainer.innerHTML = "<p style='color: red; text-align: center;'>Your cart is empty. Please select a menu first.</p>";
+            checkoutContainer.innerHTML = '<p class="cart-empty cart-empty-error">Your cart is empty. Please select a menu first.</p>';
             const submitBtn = document.querySelector("button[type='submit']");
-            if(submitBtn) {
-                submitBtn.disabled = true;
-                submitBtn.style.backgroundColor = "#ccc";
+            if (submitBtn) {
+                submitBtn.disabled                = true;
+                submitBtn.classList.add("disabled");
             }
         } else {
             let subtotalAmount = 0;
-            const deliveryFee = 5000;
+            const deliveryFee  = 5000;
 
-            checkoutContainer.innerHTML = ""; 
+            checkoutContainer.innerHTML = "";
 
-            shoppingCart.forEach(item => {
+            shoppingCart.forEach(function (item) {
                 let cleanPrice = "";
                 for (let i = 0; i < item.price.length; i++) {
                     if (!isNaN(item.price[i]) && item.price[i] !== " ") {
                         cleanPrice += item.price[i];
                     }
                 }
-                let priceNumber = parseInt(cleanPrice);
+                const priceNumber = parseInt(cleanPrice);
                 subtotalAmount += (priceNumber * item.qty);
 
-                const article = document.createElement("article");
-                article.className = "cart-item";
-                article.style.cssText = "display: flex; gap: 15px; margin-bottom: 20px;";
-                article.innerHTML = `
-                    <img src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px; border-radius: 8px; object-fit: cover;">
-                    <div class="cart-item-info">
-                        <h3 style="font-size: 1rem; margin: 0 0 5px 0;">${item.name}</h3>
-                        <p class="cart-price" style="margin: 0; font-weight: bold;">${item.price} <span style="font-size: 0.8em; color: #666; font-weight: normal;">x${item.qty}</span></p>
-                    </div>
-                `;
+                const article       = document.createElement("article");
+                article.className   = "cart-item";
+                article.innerHTML   = [
+                    '<img src="' + item.image + '" alt="' + item.name + '" class="cart-item-img">',
+                    '<div class="cart-item-info">',
+                    '  <h3>' + item.name + '</h3>',
+                    '  <p class="cart-price">' + item.price + ' <span class="cart-qty-label">x' + item.qty + '</span></p>',
+                    '</div>'
+                ].join("\n");
                 checkoutContainer.appendChild(article);
             });
 
-            let totalAmount = subtotalAmount + deliveryFee;
-
-            if (checkoutSubtotal) checkoutSubtotal.innerText = "Rp. " + subtotalAmount.toLocaleString('id-ID');
-            if (checkoutTotal) checkoutTotal.innerText = "Rp. " + totalAmount.toLocaleString('id-ID');
+            const totalAmount = subtotalAmount + deliveryFee;
+            if (checkoutSubtotal) { checkoutSubtotal.innerText = "Rp. " + subtotalAmount.toLocaleString("id-ID"); }
+            if (checkoutTotal)    { checkoutTotal.innerText    = "Rp. " + totalAmount.toLocaleString("id-ID"); }
         }
     }
-
-    const orderForm = document.getElementById('orderForm');
-
-    if (orderForm) {
-        orderForm.addEventListener('submit', function (event) {
-            event.preventDefault();
-            let isValid = true;
-
-            const nameInput = document.getElementById('inputName');
-            const errorName = document.getElementById('errorName');
-            if (nameInput.value.trim() === "") {
-                errorName.style.display = "block";
-                isValid = false;
-            } else {
-                errorName.style.display = "none";
-            }
-
-            const phoneInput = document.getElementById('inputPhone');
-            const errorPhone = document.getElementById('errorPhone');
-            const phoneVal = phoneInput.value.trim();
-            if (phoneVal === "" || phoneVal.length < 10 || isNaN(phoneVal)) {
-                errorPhone.style.display = "block";
-                isValid = false;
-            } else {
-                errorPhone.style.display = "none";
-            }
-
-            const serviceOptions = document.getElementsByName('service');
-            const errorService = document.getElementById('errorService');
-            let isServiceSelected = false;
-            for (let i = 0; i < serviceOptions.length; i++) {
-                if (serviceOptions[i].checked) { isServiceSelected = true; break; }
-            }
-            if (!isServiceSelected) {
-                errorService.innerText = "Please select Pick-up or Delivery.";
-                errorService.style.display = "block";
-                isValid = false;
-            } else {
-                errorService.style.display = "none";
-            }
-
-            const paymentOptions = document.getElementsByName('payment');
-            const errorPayment = document.getElementById('errorPayment');
-            let isPaymentSelected = false;
-            for (let i = 0; i < paymentOptions.length; i++) {
-                if (paymentOptions[i].checked) { isPaymentSelected = true; break; }
-            }
-            if (!isPaymentSelected) {
-                errorPayment.innerText = "Please select a payment method.";
-                errorPayment.style.display = "block";
-                isValid = false;
-            } else {
-                errorPayment.style.display = "none";
-            }
-
-            if (isValid) {
-                alert("Order successfully placed! Grazie, " + nameInput.value + "!");
-                orderForm.reset();
-                
-                localStorage.removeItem("mammaMiaCart");
-                shoppingCart = [];
-                
-                window.location.href = "index.html"; 
-            }
-        });
-    }
-
 });

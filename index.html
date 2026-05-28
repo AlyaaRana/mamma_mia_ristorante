@@ -4,22 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <title>Mamma Mia Ristorante | Home</title>
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/include.js" defer></script>
     <script src="js/nav.js" defer></script>
-    
-    
-    
 </head>
 
 <body>
 
-    
     <div data-include="partials/header.html"></div>
 
     <main>
-        
+
         <section class="hero">
             <div class="hero-content">
                 <h1 class="hero-title">
@@ -32,52 +31,39 @@
             </div>
         </section>
 
-        
         <section class="popular-menu">
             <div class="popular-header">
-                <h2>
-                    Our Popular <span>Menu</span>
-                </h2>
-                
-                <a href="menu.html" class="arrow-btn">
-                    &gt;
-                </a>
+                <h2>Our Popular <span>Menu</span></h2>
+                <a href="menu.html" class="arrow-btn" aria-label="View full menu">&gt;</a>
             </div>
 
             <div class="menu-grid">
-                
-                
-                <div class="menu-card">
+                <article class="menu-card">
                     <img src="assets/pizza-ortolana.png" alt="Pizza Ortolana">
                     <h3>Pizza Ortolana</h3>
                     <p class="menu-price">$20.00</p>
-                </div>
-                
-                
-                <div class="menu-card">
+                </article>
+
+                <article class="menu-card">
                     <img src="assets/tortellni-in-brodo.png" alt="Tortellini in Brodo">
                     <h3>Tortellini in Brodo</h3>
                     <p class="menu-price">$20.00</p>
-                </div>
+                </article>
 
-                
-                <div class="menu-card">
+                <article class="menu-card">
                     <img src="assets/acquacotta.png" alt="Acquacotta">
                     <h3>Acquacotta</h3>
                     <p class="menu-price">$20.00</p>
-                </div>
+                </article>
 
-                
-                <div class="menu-card">
+                <article class="menu-card">
                     <img src="assets/risotto-ai-promodo.png" alt="Risotto ai Promodo">
                     <h3>Risotto ai Promodo</h3>
                     <p class="menu-price">$20.00</p>
-                </div>
-
+                </article>
             </div>
         </section>
 
-        
         <section class="our-journey">
             <div class="journey-image">
                 <img src="assets/chef.jpg" alt="Traditional Italian Kitchen">
@@ -93,56 +79,41 @@
             </div>
         </section>
 
-        
         <section class="our-categories">
             <h2>Our Categories</h2>
 
-            
             <div class="flex-between-wrap">
-                
-                
                 <div class="col-center">
-                    
                     <img src="assets/category-left.png" alt="Fish Dish" class="category-img-left">
                 </div>
 
-                
                 <div class="col-middle">
-                    
                     <a href="menu.html" class="category-link">
                         <span>Bruschetta Al Pomodoro</span>
                         <span>&#8599;</span>
                     </a>
-                    
                     <a href="menu.html" class="category-link">
                         <span>Tagliatelle al Tartufo</span>
                         <span>&#8599;</span>
                     </a>
-                    
                     <a href="menu.html" class="category-link">
                         <span>Pollo alla Cacciatora</span>
                         <span>&#8599;</span>
                     </a>
-                    
                     <a href="menu.html" class="category-link">
                         <span>Branzino in Crosta di Sale</span>
                         <span>&#8599;</span>
                     </a>
                 </div>
 
-                
                 <div class="col-center">
-                    
                     <img src="assets/category-right.png" alt="Grilled Fish" class="category-img-right">
                 </div>
             </div>
 
-            
             <div class="explore-row">
                 <img src="assets/category-bottom.png" alt="Risotto" class="category-bottom">
-                <a href="menu.html" class="explore-btn">
-                    Explore More
-                </a>
+                <a href="menu.html" class="explore-btn">Explore More</a>
             </div>
         </section>
 

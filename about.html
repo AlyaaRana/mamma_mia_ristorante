@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <title>About Us | Mamma Mia Ristorante</title>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/include.js" defer></script>
@@ -13,14 +16,12 @@
   <div data-include="partials/header.html"></div>
 
   <main class="about-page">
-    
-    
+
     <section class="about-hero">
       <h1>La Nostra Storia</h1>
       <p class="lead">More Than Just Pasta, It's a Family Tradition.</p>
     </section>
 
-    
     <section class="about-content">
       <div class="about-image">
         <img src="assets/chef.jpg" alt="Chef making pasta">
@@ -36,25 +37,49 @@
       </div>
     </section>
 
-    
     <section class="about-values">
       <h2>Why Choose Us</h2>
       <div class="values-grid">
-        <div class="value-card">
+        <article class="value-card">
           <div class="icon">🍅</div>
           <h3>Fresh Ingredients</h3>
           <p>Locally sourced organics and premium ingredients directly imported from Italy.</p>
-        </div>
-        <div class="value-card">
+        </article>
+        <article class="value-card">
           <div class="icon">👐</div>
           <h3>Handmade Daily</h3>
           <p>Our pasta and authentic pizza dough are crafted from scratch every single morning.</p>
-        </div>
-        <div class="value-card">
+        </article>
+        <article class="value-card">
           <div class="icon">🍷</div>
           <h3>Authentic Vibe</h3>
           <p>Experience the warm, rustic, and welcoming charm of a true Italian trattoria.</p>
-        </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-founders">
+      <h2>Meet Our Founders</h2>
+      <div class="founders-grid">
+
+        <article class="founder-card">
+          <div class="founder-img">
+            <img src="assets/chef.jpg" alt="Chef Marco Bellini">
+          </div>
+          <h3>Chef Marco Bellini</h3>
+          <p class="founder-role">Co-Founder &amp; Executive Chef</p>
+          <p>With over 30 years of culinary experience across Tuscany and Rome, Marco brings the soul of authentic Italian cooking to every dish at Mamma Mia Ristorante.</p>
+        </article>
+
+        <article class="founder-card">
+          <div class="founder-img founder-img-placeholder">
+            <span>S</span>
+          </div>
+          <h3>Sophia Bellini</h3>
+          <p class="founder-role">Co-Founder &amp; Restaurateur</p>
+          <p>Sophia's vision and passion for Italian culture transformed the family kitchen into a world-class dining experience beloved by guests from every corner of the globe.</p>
+        </article>
+
       </div>
     </section>
 
@@ -62,7 +87,7 @@
       <h2 class="visit-title">Visit Us</h2>
       <div class="flex-between-wrap">
         <div class="visit-location">
-            <div class="map-sim">
+          <div class="map-sim">
             <span class="map-icon">🗺️</span>
             <span class="map-note">[Google Maps Embed Simulation]</span>
           </div>
